@@ -25,10 +25,16 @@ body {
 main { max-width: 860px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px); }
 h1 { margin: 0 0 4px; font-size: 1.6rem; font-weight: 600; }
 .lead { margin: 0 0 32px; color: var(--muted); }
-.empty {
-  margin: 0; padding: 24px 18px; color: var(--muted);
-  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+a.item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 18px; color: inherit; text-decoration: none; border-radius: 10px;
 }
+a.item:hover { background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09)); }
+.item-title { display: block; font-weight: 500; }
+.item-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9em; }
+.item-date { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
 footer { margin-top: 36px; color: var(--muted); font-size: 0.85em; }
 </style>
 </head>
@@ -36,7 +42,17 @@ footer { margin-top: 36px; color: var(--muted); font-size: 0.85em; }
 <main>
   <h1>DSH-pages</h1>
   <p class="lead">Артефакты, опубликованные из локального DSH.</p>
-  <p class="empty">Пока здесь пусто — опубликуем что-нибудь позже.</p>
+  <ul>
+    <li>
+      <a class="item" href="./anya-2026-dashboard/">
+        <span>
+          <span class="item-title">Аня — итоги 2026</span>
+          <span class="item-desc">Автономный дашборд</span>
+        </span>
+        <span class="item-date">25.12.2026</span>
+      </a>
+    </li>
+  </ul>
   <footer>Каждый артефакт лежит в своей папке: <code>/&lt;slug&gt;/</code>.</footer>
 </main>
 </body>
